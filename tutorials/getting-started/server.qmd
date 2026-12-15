@@ -14,6 +14,8 @@ ssh -Y USERNAME@lxlogin.ihep.ac.cn
 
 where `USERNAME` is your IHEP computing cluster account, which is [not the same](registration.qmd#ihep-computing-account) as your SSO account name. The option `-Y` is optional and ensures _X11 forwarding_, allowing you to open graphical applications from the server.
 
+For instructions on using an SSH key and obtaining a Kerberos ticket with `kinit`, see the [IHEP SSH login guide](https://cchelp.ihep.ac.cn/en/connect/SSH_connection/). <!-- cspell:ignore kinit -->
+
 To simplify the login process, you can first create the `~/.ssh/cm/` directory via
 
 ```bash

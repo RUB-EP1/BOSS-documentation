@@ -2,7 +2,7 @@
 title: Registration
 ---
 
-BESIII is hosted by {{< glossary "IHEP" >}}, the Institute of High Energy Physics of the Chinese Academy of Sciences in Beijing. IHEP also runs the computing services that you use for BESIII work. To get access, you need three separate registrations, and they have to happen in the order below, because each step depends on the previous one.
+BESIII is hosted by {{< glossary "IHEP" >}}, the Institute of High Energy Physics of the Chinese Academy of Sciences in Beijing. IHEP also runs the computing services that you use for BESIII work. You need BESIII membership, an IHEP SSO account, and an IHEP computing account. We recommend starting with BESIII membership so you know which email address to use for SSO.
 
 ## 1. BESIII member database
 
@@ -22,7 +22,9 @@ The membership expires after some time. If it has expired, ask your group leader
 
 ## 3. IHEP computing account
 
-To log in to the IHEP server ([`lxlogin`](./server.qmd)), where you run BOSS, you need an IHEP computing account in addition to the SSO account. Once you have an SSO account, [apply for a computing account](https://docbes3.ihep.ac.cn/~offlinesoftware/index.php/Lxslc_account_application).
+To log in to the IHEP server ([`lxlogin`](./server.qmd)), where you run BOSS, you need an IHEP computing account in addition to the SSO account. IHEP also calls this an AFS account.
+
+The [IHEP account application guide](https://cchelp.ihep.ac.cn/en/account/accountapplication/) explains how to request both accounts together. If you already have an SSO account, sign in to [IHEP Account Management](https://newlogin.ihep.ac.cn/admin/home) and check your AFS application status. If you have not applied yet, follow the [BESIII computing account instructions](https://docbes3.ihep.ac.cn/~offlinesoftware/index.php/Lxslc_account_application). IHEP creates your account after the [BES contact person approves your application](https://cchelp.ihep.ac.cn/en/experiments/BES/).
 
 :::{.callout-warning}
 The user name of the computing account is different from your SSO account name, which is your email address. Both are listed on the [IHEP Account Management](https://newlogin.ihep.ac.cn/admin/home) page: the computing account under "IHEP AFS Account" and the SSO account under "IHEP ACCOUNT".
