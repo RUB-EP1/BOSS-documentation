@@ -56,7 +56,7 @@ Two consequences:
 
 :::
 
-Official information on the quota can be found [here](https://cchelp.ihep.ac.cn/en/experiments/BES/#1212-storage) (BESIII) and [here](https://cchelp.ihep.ac.cn/en/storage/lustre/#check-user-resource-quota) (IHEP). You can check your quota by running the following commands:
+See the [BESIII storage quotas](https://cchelp.ihep.ac.cn/en/experiments/BES/#1212-storage) and [IHEP instructions for checking your quota](https://cchelp.ihep.ac.cn/en/storage/lustre/#check-user-resource-quota). You can check your quota by running the following commands:
 
 :::{.panel-tabset}
 
