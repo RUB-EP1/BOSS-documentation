@@ -23,7 +23,7 @@ project:
   output-dir: _build/html
   type: website
 website:
-  favicon: favicon.ico
+  favicon: besiii.ico
   navbar:
     logo: https://github.com/RUB-EP1/BOSS-documentation/assets/29308176/71ae5632-3aa9-4756-b4bb-8af397c62951
     left:
