@@ -111,7 +111,7 @@ The Zoom room can be accessed with the following meeting information:
 
 Install the Zoom client before your first shift. Keep the meeting open for the whole shift, so that the shift chief can reach you at any time.
 
-### Access the Remote Monitor
+### Access the Remote Monitor {#remote-monitor}
 
 The Remote Monitor at `http://bes3run.ihep.ac.cn` can only be accessed from within the IHEP network. From outside, you can reach it through a SOCKS5 proxy that is tunneled over SSH to an IHEP login node. The `ssh` command below is available on Linux, macOS, and Windows 10 or later.
 
@@ -144,9 +144,10 @@ The [BESIII Remote Shift Guide](https://english.ihep.cas.cn/bes/op/do/202109/P02
        User <username>
        DynamicForward 8080
        ServerAliveInterval 60
+       ControlPath ~/.ssh/cm-ihep-proxy-%C.sock
    ```
 
-   The tunnel can then be started with `ssh -N ihep-proxy`.
+   The tunnel can then be started with `ssh -N ihep-proxy`. The separate `ControlPath` only matters if you also use connection sharing for `lxlogin` as described in [The IHEP server](/tutorials/getting-started/server.qmd#accessing-the-server): it prevents the tunnel from reusing an open connection, which would not set up the forwarding.
    :::
 
 2. Start a web browser that sends its traffic through the proxy on `localhost:8080`:

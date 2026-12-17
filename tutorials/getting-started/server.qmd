@@ -16,26 +16,38 @@ where `USERNAME` is your IHEP computing cluster account, which is [not the same]
 
 For instructions on using an SSH key and obtaining a Kerberos ticket with `kinit`, see the [IHEP SSH login guide](https://cchelp.ihep.ac.cn/en/connect/SSH_connection/). <!-- cspell:ignore kinit -->
 
-To simplify the login process, you can first create the `~/.ssh/cm/` directory via
+To simplify the login process, add the following lines to your `~/.ssh/config` file:
 
-```bash
-mkdir -p ~/.ssh/cm
-```
-
-and then add the following lines to your `~/.ssh/config` file:
-
-```bash
+```default
+Host bes
+  HostName beslogin.ihep.ac.cn
 Host ihep
   HostName lxlogin.ihep.ac.cn
 Match host beslogin.ihep.ac.cn,lxlogin.ihep.ac.cn
   ControlMaster auto
-  ControlPath ~/.ssh/cm/%C.sock
+  ControlPath ~/.ssh/cm-%C.sock
   ControlPersist 10m
   PreferredAuthentications password
   User USERNAME  # <1>
 ```
 
 1. Again, `USERNAME` should be replaced with your IHEP computing cluster account name.
+
+You can then log in with `ssh ihep` (or `ssh bes` for `beslogin.ihep.ac.cn`). Thanks to the `Control*` options, you only enter your password for the first connection; later `ssh`, `scp` and editor sessions reuse it until ten minutes after the last one closes.
+
+Some IHEP web pages are only reachable from within the IHEP network. You can reach them through a SOCKS proxy over SSH by adding another host to your `~/.ssh/config`:
+
+```default
+Host ihep-proxy
+  HostName lxlogin.ihep.ac.cn
+  DynamicForward 8080
+  ServerAliveInterval 60
+  ControlPath ~/.ssh/cm-ihep-proxy-%C.sock  # <1>
+```
+
+1. A separate `ControlPath` keeps the tunnel apart from ordinary `ssh ihep` sessions, so that the forwarding is set up even if another connection to `lxlogin` is already open.
+
+Run `ssh -N ihep-proxy` and keep it running, then point your browser to the SOCKS5 proxy on `localhost:8080`. See [Access the Remote Monitor](/appendices/remote-shift.qmd#remote-monitor) for step-by-step browser instructions.
 
 :::{.callout-note}
 If you don't like having to enter your password every time you log in, have a look at the section [Key generation for SSH](/appendices/tips.qmd#ssh-keygen).
