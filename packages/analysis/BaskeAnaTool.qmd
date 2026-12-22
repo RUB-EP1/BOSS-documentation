@@ -4,16 +4,16 @@ title: BaskeAnaTool
 
 "BaskeAnaTool" means a basket of ana useful tools. You can use it to submit jobs to the computer servers, also generate simulation jobs, check the jobs status, check the whether the jobs is successful according to the job log files.
 
-The package based on Python works independent of BOSS, but facilitates for instance MC simulation. The package can be obtained from GitHub: [github.com/xxmawhu/BaskeAnaTool](https://github.com/xxmawhu/BaskeAnaTool) <!-- cspell:ignore xxmawhu -->
+The package based on Python works independent of BOSS, but facilitates for instance MC simulation. The original repository is no longer available, but a copy with later updates can be obtained from GitHub: [github.com/SyrakuShaikh/BaskeAnaTool](https://github.com/SyrakuShaikh/BaskeAnaTool) <!-- cspell:ignore Shaikh Syraku -->
 
-Before using the package, have a look at [its `README`](https://github.com/xxmawhu/BaskeAnaTool/blob/master/README.md). There is also [a Chinese version](https://github.com/xxmawhu/BaskeAnaTool/blob/master/README_Chinese.md).
+Before using the package, have a look at [its `README`](https://github.com/SyrakuShaikh/BaskeAnaTool/blob/master/README.md). There is also [a Chinese version](https://github.com/SyrakuShaikh/BaskeAnaTool/blob/master/README_Chinese.md).
 
 ## How to install
 
 First, you need to clone the repository from "github.com"
 
 ```bash
-git clone https://github.com/xxmawhu/BaskeAnaTool.git
+git clone https://github.com/SyrakuShaikh/BaskeAnaTool.git
 ```
 
 The environment configuration is set well in the "setup.sh", you need to source it.
@@ -60,7 +60,7 @@ Don't forget tye `.`, which denotes the current directory. You also can specify 
 Hepsub type="C, Cpp, cxx" exe="root -l -b -q" sub="hep_sub -g physics"
 ```
 
-Look into [github.com/xxmawhu/BaskeAnaTool](https://github.com/xxmawhu/BaskeAnaTool) for more details.
+Look into [github.com/SyrakuShaikh/BaskeAnaTool](https://github.com/SyrakuShaikh/BaskeAnaTool) for more details.
 
 - Doing MC simulation is quite flexible. The following command is typical usage:
 

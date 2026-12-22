@@ -33,6 +33,17 @@ The missing token does not only block you from writing in your home folder: file
 If commands such as `boss.exe` are suddenly "not found" right after logging in, run `kinit $USER && aklog -d` first and then `source ~/.bashrc`.
 :::
 
+:::{#afs-fallback .callout-tip title="If AFS stays inaccessible"}
+Software on `/cvmfs` does not depend on your AFS home folder. If `kinit` and `aklog` do not restore access, call the tools by their full path instead of relying on your `~/.bashrc`:
+
+```bash
+cd /besfs10/users/$USER
+/cvmfs/container.ihep.ac.cn/bin/hep_container shell CentOS7
+```
+
+Work from a directory outside AFS, such as `/besfs10/users/$USER`, because files in your home folder remain unreadable, also inside the container. BOSS itself is available under `/cvmfs/bes3.ihep.ac.cn/bes3sw/Boss`. If your local install area is outside AFS as well, you can [set up the BOSS environment](/tutorials/getting-started/setup.qmd#set-up-the-boss-environment) by sourcing its scripts directly.
+:::
+
 ## I'm sure my job is set up correctly, but it keeps resulting this error
 
 ```default

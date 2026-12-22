@@ -54,6 +54,7 @@ exclude = [
     '^https[:]//boss\.ihep\.ac\.cn/~offlinesoftware/',  # Requires IHEP single sign-on
     '^https[:]//ccsuser\.ihep\.ac\.cn/?$',  # Requires authentication
     '^https[:]//code\.ihep\.ac\.cn/',  # Every page redirects anonymous requests to the sign-in page
+    '^https[:]//cvs\.nongnu\.org/$',  # Rejects lychee's user agent with 429
     '^https[:]//dayabay\.bnl\.gov/dox/GaudiKernel/html/',  # Legacy documentation has an untrusted TLS certificate
     '^https[:]//dev\.mysql\.com/doc/refman/8\.0/en/$',  # Rejects automated requests with 403
     '^https[:]//docbes3\.ihep\.ac\.cn/(~|cgi-bin/DocDB/|viewvc/)',  # Requires IHEP single sign-on

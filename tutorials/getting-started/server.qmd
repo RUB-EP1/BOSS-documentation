@@ -9,10 +9,10 @@ Within BESIII, most analysis tasks are run on a server that is hosted by {{< glo
 The IHEP server runs on [AlmaLinux9](https://almalinux.org/). The server can be accessed through SSH using:
 
 ```bash
-ssh -Y USERNAME@lxlogin.ihep.ac.cn
+ssh USERNAME@lxlogin.ihep.ac.cn
 ```
 
-where `USERNAME` is your IHEP computing cluster account, which is [not the same](registration.qmd#ihep-computing-account) as your SSO account name. The option `-Y` is optional and ensures _X11 forwarding_, allowing you to open graphical applications from the server.
+where `USERNAME` is your IHEP computing cluster account, which is [not the same](registration.qmd#ihep-computing-account) as your SSO account name.
 
 For instructions on using an SSH key and obtaining a Kerberos ticket with `kinit`, see the [IHEP SSH login guide](https://cchelp.ihep.ac.cn/en/connect/SSH_connection/). <!-- cspell:ignore kinit -->
 
@@ -27,13 +27,18 @@ Match host beslogin.ihep.ac.cn,lxlogin.ihep.ac.cn
   ControlMaster auto
   ControlPath ~/.ssh/cm-%C.sock
   ControlPersist 10m
-  PreferredAuthentications password
-  User USERNAME  # <1>
+  PreferredAuthentications password,publickey  # <1>
+  User USERNAME  # <2>
 ```
 
-1. Again, `USERNAME` should be replaced with your IHEP computing cluster account name.
+1. The password comes first because logging in with an SSH key does not give you an [AFS access token](/appendices/troubleshooting.qmd#read-write-access). An SSH key, if you have one, is only used when password login fails or no password can be entered, for instance in scripts that run `ssh` with `BatchMode=yes`.
+2. Again, `USERNAME` should be replaced with your IHEP computing cluster account name.
 
 You can then log in with `ssh ihep` (or `ssh bes` for `beslogin.ihep.ac.cn`). Thanks to the `Control*` options, you only enter your password for the first connection; later `ssh`, `scp` and editor sessions reuse it until ten minutes after the last one closes.
+
+:::{.callout-note collapse="true" title="Graphical applications (optional)"}
+To open graphical applications such as `besvis.exe` or ROOT's `TBrowser` from the server, log in with X11 forwarding: `ssh -Y ihep`. This requires an X server on your own computer. Linux desktops usually provide one, macOS needs [XQuartz](https://www.xquartz.org), and on Windows we recommend WSL (see below). Graphical applications [do not work](/appendices/troubleshooting.qmd#i-cannot-use-a-graphical-interface-from-lxlogin) if you logged in with an SSH key. The connection can be slow, so for ROOT files it is often easier to copy them and open them locally. <!-- cspell:ignore besvis -->
+:::
 
 Some IHEP web pages are only reachable from within the IHEP network. You can reach them through a SOCKS proxy over SSH by adding another host to your `~/.ssh/config`:
 
@@ -50,29 +55,28 @@ Host ihep-proxy
 Run `ssh -N ihep-proxy` and keep it running, then point your browser to the SOCKS5 proxy on `localhost:8080`. See [Access the Remote Monitor](/appendices/remote-shift.qmd#remote-monitor) for step-by-step browser instructions.
 
 :::{.callout-note}
-If you don't like having to enter your password every time you log in, have a look at the section [Key generation for SSH](/appendices/tips.qmd#ssh-keygen).
+If you don't like having to enter your password every time you log in, have a look at the section [Key generation for SSH](/appendices/tips.qmd#ssh-keygen) and its trade-offs. To use the key without a password prompt, change the order in your `~/.ssh/config` to `PreferredAuthentications publickey,password`.
+
+<!-- cspell:ignore publickey -->
+
 :::
 
-On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above and X11 forwarding are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you need either feature, we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux and you can [run graphical Linux applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
+On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you want to use these options or [run graphical applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps), we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux. In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
 
 :::{.callout-note}
-Once in the server, you can switch to other Linux versions using `hep_container`. In order to do this, you need to add it to your `PATH` variable by running
+Once in the server, you can switch to other Linux versions using `hep_container`. Switch to the version of your choice by running
 
 ```bash
-export PATH=/cvmfs/container.ihep.ac.cn/bin/:$PATH
-```
-
-Once you have done this, you can switch to the version of your choice by running
-
-```bash
-hep_container shell CentOS7
+/cvmfs/container.ihep.ac.cn/bin/hep_container shell CentOS7
 ```
 
 where `shell` can be replaced with your shell of choice and `CentOS7` with your distribution of choice. The available distribution versions can be found by running:
 
 ```bash
-hep_container images
+/cvmfs/container.ihep.ac.cn/bin/hep_container images
 ```
+
+The full path also works if `hep_container` is not in your `PATH`, for instance when your `~/.bashrc` is not executed because [AFS is inaccessible](/appendices/troubleshooting.qmd#afs-fallback).
 
 For BOSS version 7.0.8, you need to use `CentOS7`.
 :::

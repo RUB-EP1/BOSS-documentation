@@ -18,7 +18,7 @@ If you do not like to keep having to enter your password, have a look at generat
    You will be asked for your IHEP account password.
 4. Try to log in to the server with:
    ```bash
-   ssh -Y <your user name>@lxlogin.ihep.ac.cn
+   ssh <your user name>@lxlogin.ihep.ac.cn
    ```
    If all went correctly, you don't have to enter your password anymore.
 
