@@ -27,11 +27,12 @@ Match host beslogin.ihep.ac.cn,lxlogin.ihep.ac.cn
   ControlMaster auto
   ControlPath ~/.ssh/cm-%C.sock
   ControlPersist 10m
-  PreferredAuthentications password
-  User USERNAME  # <1>
+  PreferredAuthentications password,publickey  # <1>
+  User USERNAME  # <2>
 ```
 
-1. Again, `USERNAME` should be replaced with your IHEP computing cluster account name.
+1. The password comes first because logging in with an SSH key does not give you an [AFS access token](/appendices/troubleshooting.qmd#read-write-access). An SSH key, if you have one, is only used when password login fails or no password can be entered, for instance in scripts that run `ssh` with `BatchMode=yes`.
+2. Again, `USERNAME` should be replaced with your IHEP computing cluster account name.
 
 You can then log in with `ssh ihep` (or `ssh bes` for `beslogin.ihep.ac.cn`). Thanks to the `Control*` options, you only enter your password for the first connection; later `ssh`, `scp` and editor sessions reuse it until ten minutes after the last one closes.
 
@@ -50,7 +51,10 @@ Host ihep-proxy
 Run `ssh -N ihep-proxy` and keep it running, then point your browser to the SOCKS5 proxy on `localhost:8080`. See [Access the Remote Monitor](/appendices/remote-shift.qmd#remote-monitor) for step-by-step browser instructions.
 
 :::{.callout-note}
-If you don't like having to enter your password every time you log in, have a look at the section [Key generation for SSH](/appendices/tips.qmd#ssh-keygen).
+If you don't like having to enter your password every time you log in, have a look at the section [Key generation for SSH](/appendices/tips.qmd#ssh-keygen) and its trade-offs. To use the key without a password prompt, change the order in your `~/.ssh/config` to `PreferredAuthentications publickey,password`.
+
+<!-- cspell:ignore publickey -->
+
 :::
 
 On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above and X11 forwarding are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you need either feature, we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux and you can [run graphical Linux applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
