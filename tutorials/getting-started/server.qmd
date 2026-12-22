@@ -60,23 +60,19 @@ If you don't like having to enter your password every time you log in, have a lo
 On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above and X11 forwarding are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you need either feature, we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux and you can [run graphical Linux applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
 
 :::{.callout-note}
-Once in the server, you can switch to other Linux versions using `hep_container`. In order to do this, you need to add it to your `PATH` variable by running
+Once in the server, you can switch to other Linux versions using `hep_container`. Switch to the version of your choice by running
 
 ```bash
-export PATH=/cvmfs/container.ihep.ac.cn/bin/:$PATH
-```
-
-Once you have done this, you can switch to the version of your choice by running
-
-```bash
-hep_container shell CentOS7
+/cvmfs/container.ihep.ac.cn/bin/hep_container shell CentOS7
 ```
 
 where `shell` can be replaced with your shell of choice and `CentOS7` with your distribution of choice. The available distribution versions can be found by running:
 
 ```bash
-hep_container images
+/cvmfs/container.ihep.ac.cn/bin/hep_container images
 ```
+
+The full path also works if `hep_container` is not in your `PATH`, for instance when your `~/.bashrc` is not executed because [AFS is inaccessible](/appendices/troubleshooting.qmd#afs-fallback).
 
 For BOSS version 7.0.8, you need to use `CentOS7`.
 :::
