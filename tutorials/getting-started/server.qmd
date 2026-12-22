@@ -9,10 +9,10 @@ Within BESIII, most analysis tasks are run on a server that is hosted by {{< glo
 The IHEP server runs on [AlmaLinux9](https://almalinux.org/). The server can be accessed through SSH using:
 
 ```bash
-ssh -Y USERNAME@lxlogin.ihep.ac.cn
+ssh USERNAME@lxlogin.ihep.ac.cn
 ```
 
-where `USERNAME` is your IHEP computing cluster account, which is [not the same](registration.qmd#ihep-computing-account) as your SSO account name. The option `-Y` is optional and ensures _X11 forwarding_, allowing you to open graphical applications from the server.
+where `USERNAME` is your IHEP computing cluster account, which is [not the same](registration.qmd#ihep-computing-account) as your SSO account name.
 
 For instructions on using an SSH key and obtaining a Kerberos ticket with `kinit`, see the [IHEP SSH login guide](https://cchelp.ihep.ac.cn/en/connect/SSH_connection/). <!-- cspell:ignore kinit -->
 
@@ -36,6 +36,10 @@ Match host beslogin.ihep.ac.cn,lxlogin.ihep.ac.cn
 
 You can then log in with `ssh ihep` (or `ssh bes` for `beslogin.ihep.ac.cn`). Thanks to the `Control*` options, you only enter your password for the first connection; later `ssh`, `scp` and editor sessions reuse it until ten minutes after the last one closes.
 
+:::{.callout-note collapse="true" title="Graphical applications (optional)"}
+To open graphical applications such as `besvis.exe` or ROOT's `TBrowser` from the server, log in with X11 forwarding: `ssh -Y ihep`. This requires an X server on your own computer. Linux desktops usually provide one, macOS needs [XQuartz](https://www.xquartz.org), and on Windows we recommend WSL (see below). Graphical applications [do not work](/appendices/troubleshooting.qmd#i-cannot-use-a-graphical-interface-from-lxlogin) if you logged in with an SSH key. The connection can be slow, so for ROOT files it is often easier to copy them and open them locally. <!-- cspell:ignore besvis -->
+:::
+
 Some IHEP web pages are only reachable from within the IHEP network. You can reach them through a SOCKS proxy over SSH by adding another host to your `~/.ssh/config`:
 
 ```default
@@ -57,7 +61,7 @@ If you don't like having to enter your password every time you log in, have a lo
 
 :::
 
-On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above and X11 forwarding are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you need either feature, we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux and you can [run graphical Linux applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
+On Windows, you can run `ssh` directly in a terminal such as PowerShell. However, the `Control*` options in the configuration above are [not supported there](https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope), so leave the `Control*` lines out of your `~/.ssh/config`. If you want to use these options or [run graphical applications](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps), we recommend [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where the commands above work as they do on Linux. In addition, have a look at the (S)FTP client [WinSCP](https://winscp.net/eng/index.php). It allows you to easily navigate the file structure of the IHEP server and to quickly transfer―even synchronize―files up and down to your own computer.
 
 :::{.callout-note}
 Once in the server, you can switch to other Linux versions using `hep_container`. Switch to the version of your choice by running
