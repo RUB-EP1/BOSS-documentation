@@ -116,7 +116,7 @@ Install the Zoom client before your first shift. Keep the meeting open for the w
 The Remote Monitor at `http://bes3run.ihep.ac.cn` can only be accessed from within the IHEP network. From outside, you can reach it through a SOCKS5 proxy that is tunneled over SSH to an IHEP login node. The `ssh` command below is available on Linux, macOS, and Windows 10 or later.
 
 :::{.callout-note title="Why not the IHEP VPN?"}
-The [BESIII Remote Shift Guide](https://english.ihep.cas.cn/bes/op/do/202109/P020250212598664920714.pdf) recommends the IHEP VPN at <http://ssl.ihep.ac.cn>, which only needs your IHEP SSO account. However, the VPN requires installing the EasyConnect client on your computer. The SSH tunnel described here needs no additional software and only routes the traffic of one browser through IHEP.
+The [BESIII Remote Shift Guide](https://english.ihep.cas.cn/bes/op/do/202612/P020261218822124649416.pdf) recommends the IHEP VPN at <http://ssl.ihep.ac.cn>, which only needs your IHEP SSO account. However, the VPN requires installing the EasyConnect client on your computer. The SSH tunnel described here needs no additional software and only routes the traffic of one browser through IHEP.
 :::
 
 1. Open a terminal and start the tunnel: <!-- cspell:ignore lxlogin -->
@@ -449,8 +449,8 @@ However, it is important to take into account that the distributions can change 
 
 For additional information about BESIII remote shifts, see:
 
-- [BESIII shift documents](https://english.ihep.cas.cn/bes/op/do/202109/t20210923_283983.html), the public IHEP page with the latest shift guides and manuals
-- [BESIII Remote Shift Guide](https://english.ihep.cas.cn/bes/op/do/202109/P020250212598664920714.pdf) (February 2025)
+- [BESIII shift documents](https://english.ihep.cas.cn/bes/op/do/), the public IHEP page with the latest shift guides and manuals
+- [BESIII Remote Shift Guide](https://english.ihep.cas.cn/bes/op/do/202612/P020261218822124649416.pdf) (February 2025)
 - [BESIII Shift Policy](https://docbes3.ihep.ac.cn/~alexey/bes3shift/texts/BESIII_ShiftPolicy_Feb2021.pdf)
 - [BESIII web page](http://bes3.ihep.ac.cn)
 

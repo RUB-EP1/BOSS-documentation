@@ -3,7 +3,7 @@ title: Introduction to BESIII
 sidebar: index
 ---
 
-The [Beijing Spectrometer (BESIII)](http://bes3.ihep.ac.cn) is a particle detector experiment situated at the [Beijing Electron-Positron Collider (BEPCII)](https://english.ihep.cas.cn/se/fs/). It is primarily designed to perform studies of charmonium and charm physics, light hadrons, determination of the tau mass, and $R$ scans at a center-of-mass energy of ranging between 2 to 5 GeV.
+The [Beijing Spectrometer (BESIII)](http://bes3.ihep.ac.cn) is a particle detector experiment situated at the [Beijing Electron-Positron Collider (BEPCII)](https://english.ihep.cas.cn/rh/fs/). It is primarily designed to perform studies of charmonium and charm physics, light hadrons, determination of the tau mass, and $R$ scans at a center-of-mass energy of ranging between 2 to 5 GeV.
 
 :::{.callout-warning title="To do"}
 Elaborate or refer to official pages.

@@ -10,7 +10,7 @@ The below list is not (yet) exhaustive
 
 - **BESIII**
   - [bes.ihep.ac.cn](http://bes.ihep.ac.cn)
-  - [BEPC & BEPCII](https://english.ihep.cas.cn/se/fs/)
+  - [BEPC & BEPCII](https://english.ihep.cas.cn/rh/fs/)
 - **IHEP**
   - [IHEP Computing Service Manual](https://cchelp.ihep.ac.cn/en/)
   - [english.ihep.cas.cn](http://english.ihep.cas.cn) [English]
